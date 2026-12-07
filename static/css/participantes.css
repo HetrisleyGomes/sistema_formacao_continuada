@@ -1,0 +1,73 @@
+h2, h3 {
+    color: var(--light-green-color);
+}
+
+/* -=-=-=- Indicadores -=-=-=- */
+.resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.indicador {
+    border: 1px solid var(--gray-color);
+    border-radius: 6px;
+    padding: 16px;
+    text-align: right;
+    min-width: 200px;
+}
+
+/* -=-=-=- Filtros -=-=-=- */
+.filtro_forms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin: 20px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+select, button {
+    padding: 9px;
+}
+
+/* -=-=-=- Tabelas -=-=-=- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+}
+
+th, td {
+    border: 1px solid var(--gray-color);
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #f2f5f3;
+}
+
+tbody tr:nth-child(even) {
+    background: #edefee;
+}
+
+.concluinte {
+    color: var(--light-green-color);
+    font-weight: bold;
+}
+
+@media print {
+    form, .nao-imprimir {
+        display: none;
+    }
+
+    body {
+        margin: 0;
+    }
+}

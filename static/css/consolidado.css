@@ -1,0 +1,57 @@
+h2 {
+    color: var(--light-green-color);
+}
+
+/* -=-=-=- Indicadores -=-=-=- */
+.resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.indicador {
+    border: 1px solid var(--gray-color);
+    border-radius: 6px;
+    padding: 16px;
+    text-align: right;
+    min-width: 200px;
+}
+
+button {
+    padding: 9px;
+}
+
+/* -=-=-=- Tabelas -=-=-=- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid var(--gray-color);
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #f2f5f3;
+}
+
+tbody tr:nth-child(even) {
+    background: #edefee;
+}
+
+.acoes {
+    margin: 20px 0;
+}
+
+@media print {
+    .acoes {
+        display: none;
+    }
+    body {
+        margin: 10mm;
+    }
+}

@@ -1,0 +1,21 @@
+:root{
+    --green-color: #008C23;
+    --light-green-color: #169034;
+    --mint-color: #8deadf;
+    --white-color: #ffffff;
+
+    --light-gray-color: #dddddd;
+    --gray-color: #bbbbbb;
+
+    --linear-green: linear-gradient(45deg, #007D14, #008C23);
+
+    --translucid-white: rgba(255, 255, 255, 0.2);
+    
+    --light-text: #ededed;
+    --gray-text: #78847c;
+    --dark-text: #2c2e2c;
+
+    --font-size-small: 12px;
+    --font-size-medium: 16px;
+    --font-size-large: 22px;
+}
