@@ -1,7 +1,9 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block stylesheet %}
-<link rel="stylesheet" href="{% static 'css/participantes.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/participantes.css' %}">
+<link rel="stylesheet" href="{% static 'css/botoes.css' %}">
+<link rel="stylesheet" href="{% static 'css/componentes.css' %}">
 {% endblock %}
 
 {% block titulo %}
@@ -32,9 +34,9 @@ Sistema de Monitoramento
 
     <h3>Filtros</h3>
     <form method="get" class="filtro_forms">
-        <div>
+        <div class="campo-formulario">
             <label for="formacao">Formação</label>
-            <select name="formacao" id="formacao">
+            <select name="formacao" id="formacao" class="form-control">
                 <option value="">Todas as formações</option>
                 {% for formacao in formacoes %}
                     <option value="{{ formacao.id }}" {% if formacao_selecionada == formacao.id|stringformat:"s" %}selected{% endif %}>
@@ -44,9 +46,9 @@ Sistema de Monitoramento
             </select>
         </div>
 
-        <div>
+        <div class="campo-formulario">
             <label for="turma">Turma</label>
-            <select name="turma" id="turma">
+            <select name="turma" id="turma" class="form-control">
                 <option value="">Todas as turmas</option>
                 {% for turma in turmas %}
                     <option value="{{ turma.id }}" {% if turma_selecionada == turma.id|stringformat:"s" %}selected{% endif %}>
@@ -57,23 +59,23 @@ Sistema de Monitoramento
         </div>
 
         <div>
-            <button type="submit">Filtrar</button>
+            <button type="submit" class="botao botao-principal">Filtrar</button>
             
             <a href="{% url 'relatorios:participantes' %}">
-                <button type="button">Limpar filtros</button>
+                <button type="button" class="botao botao-limpar">Limpar filtros</button>
             </a>
         </div>
         <div>
-            <button type="button" class="nao-imprimir" onclick="window.print()">
+            <button type="button" class="nao-imprimir botao botao-acao" onclick="window.print()">
                 Imprimir / salvar em PDF
             </button>
             
             <a href="{% url 'relatorios:participantes_excel' %}?formacao={{ formacao_selecionada }}&turma={{ turma_selecionada }}">
-                <button type="button">Exportar para Excel</button>
+                <button type="button" class="botao botao-acao">Exportar para Excel</button>
             </a>
 
             <a href="{% url 'relatorios:participantes_pdf' %}?formacao={{ formacao_selecionada }}&turma={{ turma_selecionada }}">
-                <button type="button">Exportar para PDF</button>
+                <button type="button" class="botao botao-acao">Exportar para PDF</button>
             </a>
         </div>
     </form>
@@ -81,74 +83,78 @@ Sistema de Monitoramento
     <hr>
 
     <h2>Todos os participantes</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>CPF</th>
-                <th>Formação</th>
-                <th>Turma</th>
-                <th>Horas frequentadas</th>
-                <th>Frequência</th>
-                <th>Resultado</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in resultados %}
+    <div class="tabela-container">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Formação</th>
+                    <th>Turma</th>
+                    <th>Horas frequentadas</th>
+                    <th>Frequência</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in resultados %}
+                    <tr>
+                        <td>{{ item.inscricao.cursista.nome_completo }}</td>
+                        <td>{{ item.inscricao.cursista.cpf }}</td>
+                        <td>{{ item.inscricao.turma.formacao.titulo }}</td>
+                        <td>{{ item.inscricao.turma.nome }}</td>
+                        <td>{{ item.horas_frequentadas }}</td>
+                        <td>{{ item.percentual_frequencia }}%</td>
+                        <td>
+                            {% if item.horas_realizadas == 0 %}
+                                sem encontros
+                            {% elif item.concluinte %}
+                                <span class="concluinte">Concluinte</span>
+                            {% else %}
+                                Não concluinte
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            Nenhum participante encontrado para os filtros selecionados.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Relação de concluintes</h2>
+    <div class="tabela-container">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Formação</th>
+                    <th>Turma</th>
+                    <th>Horas frequentadas</th>
+                    <th>Frequência</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in concluintes %}
                 <tr>
                     <td>{{ item.inscricao.cursista.nome_completo }}</td>
-                    <td>{{ item.inscricao.cursista.cpf }}</td>
                     <td>{{ item.inscricao.turma.formacao.titulo }}</td>
                     <td>{{ item.inscricao.turma.nome }}</td>
                     <td>{{ item.horas_frequentadas }}</td>
                     <td>{{ item.percentual_frequencia }}%</td>
-                    <td>
-                        {% if item.horas_realizadas == 0 %}
-                            sem encontros
-                        {% elif item.concluinte %}
-                            <span class="concluinte">Concluinte</span>
-                        {% else %}
-                            Não concluinte
-                        {% endif %}
-                    </td>
                 </tr>
                 {% empty %}
-                <tr>
-                    <td colspan="7">
-                        Nenhum participante encontrado para os filtros selecionados.
-                    </td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-    <h2>Relação de concluintes</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Formação</th>
-                <th>Turma</th>
-                <th>Horas frequentadas</th>
-                <th>Frequência</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in concluintes %}
-            <tr>
-                <td>{{ item.inscricao.cursista.nome_completo }}</td>
-                <td>{{ item.inscricao.turma.formacao.titulo }}</td>
-                <td>{{ item.inscricao.turma.nome }}</td>
-                <td>{{ item.horas_frequentadas }}</td>
-                <td>{{ item.percentual_frequencia }}%</td>
-            </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="5">
-                        Nenhum concluinte encontrado para os filtros selecionados.
-                    </td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                    <tr>
+                        <td colspan="5">
+                            Nenhum concluinte encontrado para os filtros selecionados.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

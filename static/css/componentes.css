@@ -1,0 +1,102 @@
+/* ===== TABELA ===== */
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela th,
+.tabela td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.tabela th {
+    background: #f7f9f7;
+    color: #555555;
+    font-size: 13px;
+}
+
+.tabela td {
+    font-size: 14px;
+}
+
+.tabela tbody tr:hover {
+    background: #f9fbf9;
+}
+
+.tabela-vazia {
+    text-align: center;
+    padding: 30px !important;
+    color: var(--gray-text);
+}
+
+.tabela-rodape {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--gray-text);
+}
+
+/* ===== FORMULÁRIO ===== */
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.campo-formulario label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo-formulario small {
+    color: var(--gray-text);
+    font-size: 12px;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--green-color);
+    box-shadow: 0 0 0 2px rgba(0, 140, 35, 0.12);
+}
+
+.form-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green-color);
+}
+
+.formulario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
+}
+
+.erro-campo {
+    color: var(--red-color);
+    font-size: 13px;
+}

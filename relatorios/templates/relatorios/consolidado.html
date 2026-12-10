@@ -2,6 +2,8 @@
 {% load static %}
 {% block stylesheet %}
 <link rel="stylesheet" href="{% static 'css/consolidado.css' %}">
+<link rel="stylesheet" href="{% static 'css/botoes.css' %}">
+<link rel="stylesheet" href="{% static 'css/componentes.css' %}">
 {% endblock %}
 
 {% block titulo %}
@@ -36,43 +38,46 @@ Sistema de Monitoramento
     </div>
 
     <div class="acoes">
-        <button onclick="window.print()">
+        <button onclick="window.print()" class="botao botao-acao">
             Imprimir / salvar em PDF
         </button>
         <a href="{% url 'relatorios:consolidado_excel' %}">
-            <button>Exportar para Excel</button>
+            <button class="botao botao-acao">Exportar para Excel</button>
         </a>
         <a href="{% url 'relatorios:consolidado_pdf' %}">
-            <button>Exportar para PDF</button>
+            <button class="botao botao-acao">Exportar para PDF</button>
         </a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Formação</th>
-                <th>Turmas</th>
-                <th>Encontros realizados</th>
-                <th>Horas ministradas</th>
-                <th>Inscrições ativas</th>
-                <th>Concluintes</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in resultados %}
+    <div class="tabela-container">
+        <table class="tabela">
+            <thead>
                 <tr>
-                    <td>{{ item.formacao.titulo }}</td>
-                    <td>{{ item.total_turmas }}</td>
-                    <td>{{ item.total_encontros }}</td>
-                    <td>{{ item.carga_horaria|floatformat:2 }}</td>
-                    <td>{{ item.total_inscricoes }}</td>
-                    <td>{{ item.total_concluintes }}</td>
+                    <th>Formação</th>
+                    <th>Turmas</th>
+                    <th>Encontros realizados</th>
+                    <th>Horas ministradas</th>
+                    <th>Inscrições ativas</th>
+                    <th>Concluintes</th>
                 </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6">Nenhuma formação cadastrada.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for item in resultados %}
+                    <tr>
+                        <td>{{ item.formacao.titulo }}</td>
+                        <td>{{ item.total_turmas }}</td>
+                        <td>{{ item.total_encontros }}</td>
+                        <td>{{ item.carga_horaria|floatformat:2 }}</td>
+                        <td>{{ item.total_inscricoes }}</td>
+                        <td>{{ item.total_concluintes }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">Nenhuma formação cadastrada.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
 {% endblock %}

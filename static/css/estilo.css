@@ -67,6 +67,7 @@ a {
 .menu-lateral {
     position: sticky;
     top: 0;
+    width: 15vw;
     height: calc(100vh - 100px);
     overflow-y: auto;
     background: var(--green-color);
@@ -85,7 +86,7 @@ a {
     margin: 22px 10px 10px;
 }
 
-.menu-link {
+.menu-link, .menu-link-secondary {
     display: block;
     padding: 12px;
     margin: 4px 0;
@@ -93,6 +94,14 @@ a {
     color: var(--light-text);
     text-decoration: none;
     font-size: var(--font-size-medium);
+    font-weight: 500;
+}
+
+.menu-link-secondary {
+    padding: 0 12px;
+    margin: 4px 6px;
+    font-size: var(--font-size-medium);
+    font-weight: 400;
 }
 
 .menu-link:hover {
@@ -115,20 +124,23 @@ a {
 }
 
 .pagina-main {
-    width: 80vw;
+    width: 85vw;
     padding: 32px;
 }
 
 @media (max-width: 768px) {
+    .pagina-main {
+        width: 76vw;
+        padding: 24px;
+    }
     .menu-lateral {
-        width: 190px;
+        width: 24vw;
     }
     .marca strong {
         font-size: var(--font-size-small);
     }
 
     .pagina-main {
-        margin-left: 190px;
         padding: 20px;
     }
 }

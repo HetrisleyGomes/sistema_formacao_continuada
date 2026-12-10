@@ -15,32 +15,7 @@ h2 {
     border-radius: 6px;
     padding: 16px;
     text-align: right;
-    min-width: 200px;
-}
-
-button {
-    padding: 9px;
-}
-
-/* -=-=-=- Tabelas -=-=-=- */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-th, td {
-    border: 1px solid var(--gray-color);
-    padding: 9px;
-    text-align: left;
-}
-
-th {
-    background: #f2f5f3;
-}
-
-tbody tr:nth-child(even) {
-    background: #edefee;
+    min-width: 14vw;
 }
 
 .acoes {
@@ -53,5 +28,12 @@ tbody tr:nth-child(even) {
     }
     body {
         margin: 10mm;
+    }
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .indicador {
+        width: 20vw;
     }
 }

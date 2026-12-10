@@ -1,8 +1,10 @@
 :root{
     --green-color: #008C23;
+    --green-color-hover: #1bb241;
     --light-green-color: #169034;
     --mint-color: #8deadf;
     --white-color: #ffffff;
+    --red-color: #c62828;
 
     --light-gray-color: #dddddd;
     --gray-color: #bbbbbb;
@@ -12,7 +14,7 @@
     --translucid-white: rgba(255, 255, 255, 0.2);
     
     --light-text: #ededed;
-    --gray-text: #78847c;
+    --gray-text: #606762;
     --dark-text: #2c2e2c;
 
     --font-size-small: 12px;

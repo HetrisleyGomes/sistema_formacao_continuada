@@ -1,0 +1,42 @@
+/* ===== BOTÕES ===== */
+.botao {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-principal {
+    background: var(--green-color);
+    color: var(--light-text);
+}
+
+.botao-principal:hover {
+    background: var(--green-color-hover);
+}
+
+.botao-secundario {
+    background: var(--light-text);
+    color: var(--green-color);
+}
+
+.botao-secundario:hover {
+    background: var(--light-text);
+}
+
+.botao-limpar {
+    background: #eeeeee;
+    color: #555555;
+}
+
+.botao-acao {
+    color: var(--green-color);
+    font-weight: bold;
+}
