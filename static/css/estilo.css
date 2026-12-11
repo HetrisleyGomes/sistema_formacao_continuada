@@ -86,7 +86,7 @@ a {
     margin: 22px 10px 10px;
 }
 
-.menu-link, .menu-link-secondary {
+.menu-link {
     display: block;
     padding: 12px;
     margin: 4px 0;
@@ -95,13 +95,6 @@ a {
     text-decoration: none;
     font-size: var(--font-size-medium);
     font-weight: 500;
-}
-
-.menu-link-secondary {
-    padding: 0 12px;
-    margin: 4px 6px;
-    font-size: var(--font-size-medium);
-    font-weight: 400;
 }
 
 .menu-link:hover {
@@ -117,6 +110,23 @@ a {
     font-weight: bold;
 }
 
+.data-list {
+    padding-inline-start: 20px;
+    list-style: none;
+    margin: 0 auto;
+}
+.data-list a {
+    font-size: var(--font-size-medium);
+    font-weight: 400;
+    display: block;
+    padding: 10px 10px;
+    border-radius: 6px;
+    color: var(--light-text);
+    text-decoration: none;
+}
+.data-list a:hover {
+    background: var(--translucid-white)
+}
 /* ===== */
 .layout {
     display: flex;

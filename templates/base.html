@@ -35,7 +35,9 @@
 
             <span class="menu-titulo">Gerenciamento</span>
             <a href="/admin/" class="menu-link">Cadastros</a>
-            <a href="{% url 'escolas:listar' %}" class="menu-link-secondary">Escolas</a>
+            <ul class="data-list">
+                <li><a href="{% url 'escolas:listar' %}">Escolas</a></li>
+            </ul>
             <a href="{% url 'relatorios:participantes' %}" class="menu-link">Participantes</a>
             <a href="{% url 'relatorios:consolidado' %}" class="menu-link">Relatório consolidado</a>
         </nav>

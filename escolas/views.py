@@ -8,7 +8,7 @@ from .forms import EscolaForm
 
 @gestor_ou_administrador_required
 def listar_escolas(request):
-    pesquisa = request.GET.get("pesquisar", "").strip()
+    pesquisa = request.GET.get("pesquisa", "").strip()
     escolas = Escola.objects.all().order_by("nome")
 
     if pesquisa:
